@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MIS MUN 2027 — International Delegate Registration</title>
+<style>
+:root{--bg:#f5f3ec;--ink:#12263a;--mut:#5f6f7c;--navy:#0c2a43;--acc:#0f7b6c;--acc2:#0b5e52;--soft:#e2f0ec;--line:#e0dfd6;--card:#fff;--sun:#f0b24a;--bad:#b3261e;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(170deg,#0c2a43 0%,#0d4a58 60%,#0f7b6c 120%);color:#fff;padding:36px 30px;display:flex;flex-direction:column}
+.side:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;border:44px solid rgba(255,255,255,.05);right:-150px;bottom:-110px}
+.side:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(240,178,74,.16);left:-40px;bottom:140px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.side h1{margin:10px 0 6px;font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.side h1 span{display:block;font-size:17px;font-weight:500;opacity:.85;letter-spacing:0;margin-top:8px;line-height:1.3}
+.info{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
+.info li{display:flex;gap:10px;align-items:center;opacity:.92}
+.info i{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.steps{list-style:none;margin:auto 0 0;padding:0;position:relative;z-index:1}
+.steps li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14.5px;opacity:.55;position:relative}
+.steps li:not(:last-child):after{content:"";position:absolute;left:13px;top:36px;width:2px;height:16px;background:rgba(255,255,255,.25)}
+.steps b{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:13px;flex:none}
+.steps li.on{opacity:1;font-weight:700}.steps li.on b{background:var(--sun);border-color:var(--sun);color:#3a2a07}
+.steps li.done{opacity:.95}.steps li.done b{background:#fff;border-color:#fff;color:var(--acc2)}
+/* content */
+.content{padding:40px 28px 56px;display:flex;justify-content:center}
+.col{width:100%;max-width:700px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 0 rgba(18,38,58,.04),0 14px 40px rgba(18,38,58,.07);padding:26px}
+.h2{margin:0;font-size:24px;line-height:1.2;font-weight:780;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--mut);font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.pill{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);transition:.12s}
+.pill:hover{border-color:var(--acc);color:var(--acc2)}.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.list{display:grid;gap:10px;margin-top:14px}
+.row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;cursor:pointer;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.14s}
+.row:hover,.row:focus-visible{border-color:var(--h);box-shadow:0 8px 22px rgba(18,38,58,.09);transform:translateY(-1px)}
+.row.full{opacity:.5;cursor:not-allowed}.row.full:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.badge{flex:none;min-width:62px;height:46px;padding:0 8px;border-radius:12px;background:var(--h);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;text-align:center;line-height:1.1}
+.rt{flex:1;min-width:0}.rt b{display:block;font-size:15.5px;line-height:1.25}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tg{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--acc2);font-weight:600}
+.tg.warn{background:#fff0d6;color:#85520a}.tg.cnt{background:#eef0f3;color:#44525e}
+.chev{flex:none;color:#9aa6ae;font-size:22px}
+.back{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:650;display:inline-block;margin-bottom:16px}.back:hover{text-decoration:underline}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.search{width:100%;margin:16px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;margin-top:12px}
+.cty{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;background:#fff;line-height:1.25;transition:.12s}
+.cty:hover,.cty:focus-visible{border-color:var(--acc);background:var(--soft)}
+.empty{padding:26px 8px;color:var(--mut);text-align:center}
+.sumbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:12px 14px;margin:18px 0 6px;font-size:14.5px}
+.sumbar b{font-weight:750}.sumbar .badge{min-width:50px;height:36px;font-size:12px;border-radius:10px}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:650;font-size:13.5px}.lnk:hover{text-decoration:underline}
+.fields{display:grid;gap:16px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:650;color:var(--mut);margin-bottom:5px}
+input,select{width:100%;padding:12px 13px;border:1px solid #d6d6cc;border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:.12s}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,123,108,.16)}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}.hint.err{color:var(--bad);font-weight:600}input.err,select.err{border-color:var(--bad)}
+.go{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:24px;padding:15px;border-radius:14px;background:var(--acc);color:#fff;font-weight:750;font-size:16px;cursor:pointer;transition:.15s}
+.go:hover{background:var(--acc2)}.go[disabled]{background:#b9cbc6;cursor:not-allowed}
+.msg{margin-top:12px;font-size:14px;color:var(--mut)}.msg.bad{color:var(--bad)}
+.alert{background:#fff0d6;color:#85520a;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px}
+.done{text-align:center;padding:26px 8px}.tick{width:68px;height:68px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--acc);font-size:32px}
+.sum{display:inline-block;text-align:left;background:var(--bg);border-radius:14px;padding:14px 18px;margin:16px 0 10px;font-size:15px;line-height:1.6}
+.foot{margin-top:18px;text-align:center;font-size:12.5px;color:var(--mut)}
+@media(max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .side{position:relative;height:auto;padding:26px 20px 20px}
+ .side h1{font-size:28px}.info{display:none}
+ .steps{display:flex;gap:6px;margin:18px 0 0}.steps li{flex:1;flex-direction:column;gap:5px;padding:0;font-size:12px;text-align:center}.steps li:after{display:none!important}
+ .content{padding:18px 14px 40px}.card{padding:18px}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}.badge{min-width:54px}}
+</style></head><body>
+<div class="shell">
+<aside class="side">
+ <div class="eyebrow">Model United Nations · Miras International School</div>
+ <h1>MIS MUN 2027<span>International delegate registration</span></h1>
+ <ul class="info"><li><i></i>February 25–26, 2027</li><li><i></i>190 Al-Farabi Ave, Almaty</li><li><i></i>Students of grades 9–12</li></ul>
+ <ol class="steps" id="steps"></ol>
+</aside>
+<main class="content"><div class="col"><div id="view"></div><div class="foot">Questions about registration? Please contact the conference coordinator.</div></div></main>
+</div>
+<script>
+
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbya9ZjPMWDTTJfdEJmK-J1AsR03P7qVcqDzZx5jS6VQ9o-py6QQdujLrSQxMmR4FP9Ulg/exec";
+const COMMITTEES=[{"name": "UNSC", "full": "Security Council", "lang": "English", "topics": ["Topic 1: The Future of Peacekeeping in an Era of Autonomous WeaponsTopic 2: Peace in the Age of Drones: Regulating the Use of Unmanned Technologies in Modern Conflicts"], "countries": ["China", "France", "Russian Federation", "United Kingdom", "United States of America", "Bahrain", "Colombia", "Democratic Republic of the Congo", "Denmark", "Greece", "Latvia", "Liberia", "Pakistan", "Panama", "Somalia"], "minGrade": 10, "fmax": 10}, {"name": "UNHRC", "full": "Human Rights Council", "lang": "English", "topics": ["Topic 1: The Human Rights Implications of Artificial Intelligence and Predictive Surveillance SystemsTopic 2: Protecting Human Rights in the Age of Deepfakes, Digital Identity and Artificial Intelligence"], "countries": ["Brazil", "Chile", "China", "Colombia", "Cuba", "Czechia", "Democratic Republic of the Congo", "Dominican Republic", "Ecuador", "Egypt", "Estonia", "Ethiopia", "France", "Iceland", "India", "Indonesia", "Italy", "Japan", "Kenya", "Mexico", "Netherlands (Kingdom of the)", "Qatar", "Republic of Korea", "South Africa", "United Kingdom"], "minGrade": 9, "fmax": 15}, {"name": "DISEC 1", "full": "Disarmament & International Security Committee 1", "lang": "English", "topics": ["Topic 1: Establishing International Norms for Military Activities in Outer SpaceTopic 2: The Warfare of the Future: International Regulation of Autonomous Weapons and Human-Out-of-the-Loop Systems"], "countries": ["Australia", "Brazil", "Canada", "China", "Egypt", "France", "Germany", "India", "Indonesia", "Iran (Islamic Republic of)", "Israel", "Italy", "Japan", "Kazakhstan", "Mexico", "Netherlands (Kingdom of the)", "Pakistan", "Poland", "Republic of Korea", "Russian Federation", "Saudi Arabia", "South Africa", "Türkiye", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}, {"name": "DISEC 2", "full": "Disarmament & International Security Committee 2", "lang": "English", "topics": ["Topic 1: Addressing Cybersecurity Threats to International Peace and SecurityTopic 2: Addressing the Security Risks of Emerging Military Technologies"], "countries": ["Australia", "Brazil", "Canada", "China", "Democratic People's Republic of Korea", "Estonia", "Finland", "France", "Germany", "India", "Iran (Islamic Republic of)", "Israel", "Japan", "Kazakhstan", "Netherlands (Kingdom of the)", "Norway", "Poland", "Republic of Korea", "Russian Federation", "Singapore", "Sweden", "Switzerland", "Ukraine", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}, {"name": "ECOSOC", "full": "Economic and Social Council", "lang": "English", "topics": ["Topic 1: Artificial Intelligence, Employment and the Future of the Global WorkforceTopic 2: The Future of Work: Generation Z and Generation Alpha in an AI-Driven Labour Market"], "countries": ["Algeria", "Australia", "Austria", "Azerbaijan", "Bangladesh", "Canada", "China", "Croatia", "Ecuador", "Finland", "Germany", "India", "Italy", "Japan", "Mexico", "Netherlands (Kingdom of the)", "Nigeria", "Norway", "Pakistan", "Peru", "Poland", "Türkiye", "Ukraine", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}, {"name": "WHO (RUS)", "full": "World Health Organization", "lang": "Russian", "topics": ["Topic 1: Establishing a Global Framework for Pandemic Prevention and PreparednessTopic 2: Health in the Age of TikTok: Combating Medical Misinformation, Viral Trends and Digital Health Threats to Youth"], "countries": ["Argentina", "Australia", "Brazil", "Canada", "China", "Cuba", "Egypt", "France", "Germany", "India", "Indonesia", "Italy", "Japan", "Kazakhstan", "Kenya", "Mexico", "Nigeria", "Norway", "Republic of Korea", "Russian Federation", "Saudi Arabia", "South Africa", "Switzerland", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 25}, {"name": "UNEP (KZ)", "full": "UN Environment Programme", "lang": "Kazakh", "topics": ["Topic 1: Strengthening International Cooperation on Climate Change Mitigation and Ensuring a Just Green TransitionTopic 2: International Measures for Biodiversity Conservation and the Prevention of Transboundary Environmental Pollution"], "countries": ["Australia", "Bangladesh", "Brazil", "Canada", "Chile", "China", "Colombia", "Costa Rica", "Democratic Republic of the Congo", "Denmark", "Egypt", "France", "Germany", "India", "Indonesia", "Japan", "Kazakhstan", "Kenya", "Maldives", "Mexico", "Norway", "Russian Federation", "South Africa", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}, {"name": "CCPCJ 1", "full": "Commission on Crime Prevention and Criminal Justice 1", "lang": "English", "topics": ["Topic 1: Strengthening International Cooperation in Cybercrime Investigations and Electronic Evidence SharingTopic 2: Strengthening International Responses to Environmental Crimes and Illegal Wildlife Trafficking"], "countries": ["Albania", "Argentina", "Austria", "Brazil", "Cameroon", "Canada", "China", "Colombia", "Cuba", "Egypt", "Finland", "France", "Germany", "Indonesia", "Italy", "Japan", "Kazakhstan", "Mexico", "Morocco", "Nigeria", "Republic of Korea", "South Africa", "United Arab Emirates", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}, {"name": "CCPCJ 2", "full": "Commission on Crime Prevention and Criminal Justice 2", "lang": "English", "topics": ["Topic 1: Combating AI-Enabled Cybercrime and Digital Fraud Through International CooperationTopic 2: Promoting Fair and Effective Criminal Justice Systems While Protecting Human Rights"], "countries": ["Argentina", "Austria", "Brazil", "Bulgaria", "Canada", "China", "Colombia", "Cuba", "Egypt", "El Salvador", "Finland", "France", "Germany", "Indonesia", "Iran (Islamic Republic of)", "Italy", "Japan", "Kazakhstan", "Mexico", "Nigeria", "Pakistan", "Republic of Korea", "Thailand", "United Kingdom", "United States of America"], "minGrade": 9, "fmax": 15}];
+const HUES=["#0f7b6c","#2563a8","#7c3aed","#c2410c","#be185d","#0e7490","#4d7c0f","#a16207","#b91c1c"];
+const LANGS=["English","Russian","Kazakh"];
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, PHONE_RE=/^\+?[\d\s\-().]{9,24}$/;
+// ---- проверка, что имя/школа не набраны «случайными буквами» (одинаковая логика на сайте и в скрипте) ----
+var Q_BAD_ = ['test','testing','tester','asdf','asdfg','qwerty','qwert','qwe','abc','abcd','abcde','xxx','xyz','none','null','name','surname','fake','lorem','ipsum','aaa','aaaa','zzz','unknown','nothing','idk','noname','random','sample','temp'];
+var Q_ROWS_ = ['qwertyuiop','asdfghjkl','zxcvbnm','poiuytrewq','lkjhgfdsa','mnbvcxz'];
+function qMash_(s) {
+  for (var i = 0; i + 5 <= s.length; i++) {
+    var p = s.substr(i, 5);
+    for (var j = 0; j < Q_ROWS_.length; j++) if (Q_ROWS_[j].indexOf(p) >= 0) return true;
+  }
+  return false;
+}
+// w: слово только из латинских букв. loose=true для школы (разрешены аббревиатуры).
+function qWordBad_(w, loose) {
+  var s = w.toLowerCase(), n = s.length, i;
+  if (/(.)\1\1/.test(s)) return true;                    // aaa, hhhh
+  if (qMash_(s)) return true;                            // qwert, asdfg…
+  if (Q_BAD_.indexOf(s) >= 0) return true;               // test, none, fake…
+  if (/[^aeiouy]{6,}/.test(s)) return true;              // 6+ согласных подряд
+  var d = {}, c = 0;
+  for (i = 0; i < n; i++) if (!d[s.charAt(i)]) { d[s.charAt(i)] = 1; c++; }
+  if (n >= 5 && c <= 2) return true;                     // ababa, aaaab
+  if (!/[aeiouy]/.test(s)) {                             // слово без гласных
+    var acronym = loose && w === w.toUpperCase();
+    if (!acronym && n >= (loose ? 4 : 3)) return true;
+  }
+  return false;
+}
+// '' = ок; 'format' | 'two' | 'fake'
+function nameProblem_(raw) {
+  var s = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!/^[A-Za-z][A-Za-z .'\-]{2,79}$/.test(s)) return 'format';
+  var toks = s.split(' '), full = [], bad = false;
+  for (var i = 0; i < toks.length; i++) {
+    var parts = toks[i].split(/[-'.]/), letters = toks[i].replace(/[^A-Za-z]/g, '');
+    if (letters.length >= 2) full.push(letters.toLowerCase());
+    for (var j = 0; j < parts.length; j++) if (parts[j].length >= 2 && qWordBad_(parts[j], false)) bad = true;
+  }
+  if (full.length < 2) return 'two';
+  if (bad) return 'fake';
+  var same = true;
+  for (var k = 1; k < full.length; k++) if (full[k] !== full[0]) same = false;
+  return same ? 'fake' : '';
+}
+// '' = ок; 'short' | 'fake'
+function schoolProblem_(raw) {
+  var s = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (s.length < 3 || s.length > 100) return 'short';
+  var cnt = function (x) { return (x.match(/\p{L}/gu) || []).length; };
+  if (cnt(s) < 3) return 'short';
+  var words = s.split(/[\s,.\-\/()&:;"]+/).filter(function (w) { return w; }), long3 = false;
+  for (var i = 0; i < words.length; i++) {
+    if (cnt(words[i]) >= 3) long3 = true;
+    if (/^[A-Za-z']+$/.test(words[i])) {
+      var l = words[i].replace(/'/g, '');
+      if (l.length >= 3 && qWordBad_(l, true)) return 'fake';
+    }
+  }
+  return long3 ? '' : 'short';
+}
+
+const NMSG={format:"Please use English (Latin) letters only.",two:"Please enter first name and surname.",fake:"This doesn't look like a real name — please check the spelling."};
+const SMSG={short:"Please enter the full name of your school.",fake:"This doesn't look like a real school name — please check the spelling."};
+const view=document.getElementById("view"),stepsEl=document.getElementById("steps");
+let taken={},fcnt={};
+// Places already taken on 08.12.2026 (from the Miras table). Live data from the server replaces this list.
+const SNAPSHOT={"CCPCJ 1": ["Finland", "Germany", "United Kingdom", "Canada", "United States of America"], "UNHRC": ["Chile", "Indonesia", "Iceland", "United Kingdom", "Netherlands (Kingdom of the)", "Qatar", "France", "Japan", "Italy", "Czechia"], "DISEC 2": ["United States of America", "Brazil", "Poland", "Switzerland", "Finland", "Norway", "China", "Australia"], "ECOSOC": ["United States of America", "Italy", "Canada", "Australia", "Japan", "United Kingdom"], "WHO (RUS)": ["Switzerland"], "DISEC 1": ["Italy", "France", "United Kingdom", "United States of America", "Australia", "Türkiye"], "UNEP (KZ)": ["Canada"], "CCPCJ 2": ["China", "Canada"]};
+taken=JSON.parse(JSON.stringify(SNAPSHOT));
+try{const c=JSON.parse(localStorage.getItem("munf_taken")||"{}")||{};for(const k in c)if(Array.isArray(c[k]))taken[k]=[...new Set([...(taken[k]||[]),...c[k]])];fcnt=JSON.parse(localStorage.getItem("munf_fcnt")||"{}")||{}}catch(e){}
+const S={step:1,c:null,country:null,filter:"All",q:"",alert:"",langTouched:false,touched:{},t0:Date.now(),busy:false,
+ f:{code:"",name:"",school:"",grade:"",lang:"English",sup:"",email:"",phone:""}};
+function el(t,a={},...k){const e=document.createElement(t);for(const[x,y]of Object.entries(a)){if(x==="class")e.className=y;else if(x.startsWith("on"))e.addEventListener(x.slice(2),y);else e.setAttribute(x,y)}e.append(...k);return e}
+const hue=c=>HUES[COMMITTEES.indexOf(c)%HUES.length];
+const free=c=>c.countries.filter(n=>!(taken[c.name]||[]).includes(n));
+const seats=c=>Math.max(0,Math.min(free(c).length,c.fmax-(fcnt[c.name]||0)));
+const norm=s=>String(s||"").trim().replace(/\s+/g," ");
+async function loadTaken(){if(!SCRIPT_URL)return false;try{const r=await fetch(SCRIPT_URL);const j=await r.json();if(!j||!j.taken)return false;taken=j.taken;fcnt=j.foreign||{};try{localStorage.setItem("munf_taken",JSON.stringify(taken));localStorage.setItem("munf_fcnt",JSON.stringify(fcnt))}catch(e){}return true}catch(e){return false}}
+function go(step){S.step=step;render();window.scrollTo({top:0})}
+function drawSteps(){
+ const names=["Committee","Country","Your details"];stepsEl.replaceChildren();
+ names.forEach((n,i)=>{const k=i+1,done=S.step>k||S.step===4;stepsEl.append(el("li",{class:S.step===k?"on":done?"done":""},el("b",{},done?"✓":String(k)),n))});
+}
+function render(){drawSteps();view.replaceChildren();[stepCommittee,stepCountry,stepDetails,stepDone][S.step-1]()}
+
+function stepCommittee(){
+ const card=el("div",{class:"card"},el("h2",{class:"h2"},"Choose your committee"),el("p",{class:"sub"},"Only countries that are still available are offered."),...(S.alert?[el("div",{class:"alert"},S.alert)]:[]));
+ const pills=el("div",{class:"pills"});
+ ["All",...LANGS].forEach(l=>pills.append(el("button",{type:"button",class:"pill"+(S.filter===l?" on":""),onclick:()=>{S.filter=l;render()}},l==="All"?"All languages":l)));
+ const list=el("div",{class:"list"});
+ COMMITTEES.filter(c=>S.filter==="All"||c.lang===S.filter).forEach(c=>{
+  const n=seats(c),fullc=n===0;
+  const r=el("button",{type:"button",class:"row"+(fullc?" full":""),style:"--h:"+hue(c)},
+   el("div",{class:"badge"},c.name),
+   el("div",{class:"rt"},el("b",{},c.full),el("div",{class:"meta"},el("span",{class:"tg"},c.lang),el("span",{class:"tg cnt"},fullc?"No places left":n+" "+(n===1?"place":"places")+" available"),...(c.minGrade>9?[el("span",{class:"tg warn"},"Grades 10–12 only")]:[]))),
+   el("span",{class:"chev"},"›"));
+  if(!fullc)r.addEventListener("click",()=>{if(S.c!==c){S.country=null;S.q="";if(!S.langTouched)S.f.lang=c.lang}S.c=c;S.alert="";go(2)});
+  list.append(r)});
+ if(!list.children.length)list.append(el("div",{class:"empty"},"No committees in this language."));
+ card.append(pills,list);view.append(card);
+}
+
+function stepCountry(){
+ const c=S.c,fr=free(c),n=seats(c);
+ const card=el("div",{class:"card",style:"--h:"+hue(c)});
+ card.append(el("button",{type:"button",class:"back",onclick:()=>go(1)},"← All committees"),
+  el("div",{class:"head"},el("div",{class:"badge",style:"--h:"+hue(c)},c.name),el("div",{},el("h2",{class:"h2",style:"font-size:20px"},c.full),el("div",{class:"meta"},el("span",{class:"tg"},c.lang),...(c.minGrade>9?[el("span",{class:"tg warn"},"Grades 10–12 only")]:[])))),
+  ...(S.alert?[el("div",{class:"alert"},S.alert)]:[]),
+  el("p",{class:"sub",style:"margin-top:16px"},n>0?"Select your country — "+n+(n===1?" place":" places")+" available:":""));
+ if(n<=0){card.append(el("div",{class:"empty"},"All places for international delegates in this committee have been taken. Please choose another committee."));view.append(card);return}
+ if(fr.length>8){const q=el("input",{class:"search",type:"search",placeholder:"Search countries…",value:S.q,"aria-label":"Search countries"});q.addEventListener("input",()=>{S.q=q.value;paint()});card.append(q)}
+ const grid=el("div",{class:"grid"});card.append(grid);
+ function paint(){grid.replaceChildren();const q=S.q.trim().toLowerCase();const arr=fr.filter(x=>x.toLowerCase().includes(q));
+  arr.forEach(x=>grid.append(el("button",{type:"button",class:"cty",onclick:()=>{S.country=x;S.alert="";go(3)}},x)));
+  if(!arr.length)grid.append(el("div",{class:"empty",style:"grid-column:1/-1"},"No matching countries."))}
+ paint();view.append(card);
+}
+
+function problems(){
+ const f=S.f,p={};
+ if(f.code.replace(/\s+/g,"").length<6)p.code="Enter the invitation code you received from the organizers.";
+ const np=norm(f.name)?nameProblem_(f.name):"two";if(np)p.name=NMSG[np];
+ const sc=schoolProblem_(f.school);if(sc)p.school=SMSG[sc];
+ if(f.grade==="")p.grade="Select a class.";
+ const sn=norm(f.sup)?nameProblem_(f.sup):"two";
+ if(sn)p.sup=NMSG[sn];else if(!np&&norm(f.sup).toLowerCase()===norm(f.name).toLowerCase())p.sup="The supervisor must be a different person from the delegate.";
+ const em=f.email.trim();if(!EMAIL_RE.test(em)||em.length>80)p.email="Enter a valid e-mail address.";
+ const dg=f.phone.replace(/\D/g,"").length;if(!PHONE_RE.test(f.phone.trim())||dg<10||dg>15)p.phone="Enter a phone number with country code (10–15 digits).";
+ return p}
+function stepDetails(){
+ const c=S.c,f=S.f;
+ const card=el("div",{class:"card"});
+ const gr=el("select",{id:"f-grade"},el("option",{value:""},"Select…"));
+ for(let g=c.minGrade;g<=12;g++)gr.append(el("option",{value:String(g)},"Grade "+g));
+ if(f.grade&&Number(f.grade)<c.minGrade)f.grade="";
+ gr.value=f.grade;
+ const lg=el("select",{id:"f-lang"});LANGS.forEach(l=>lg.append(el("option",{value:l},l)));lg.value=f.lang;
+ const defHint={code:"Provided by the organizers to your school or delegation",name:"Write in English, using Latin letters",sup:"The person accompanying the delegate · English, Latin letters"};
+ const fld=(key,lab,inp)=>el("div",{},el("label",{},lab),inp,el("div",{class:"hint",id:"h-"+key},defHint[key]||""));
+ const inp=(id,key,attrs)=>el("input",Object.assign({id,value:f[key]},attrs));
+ card.append(el("button",{type:"button",class:"back",onclick:()=>go(2)},"← Back to countries"),
+  el("h2",{class:"h2"},"Your details"),
+  el("div",{class:"sumbar"},el("div",{class:"badge",style:"--h:"+hue(c)},c.name),el("span",{},el("b",{},S.country)," · "+c.full),el("button",{type:"button",class:"lnk",onclick:()=>go(1)},"Change committee"),el("button",{type:"button",class:"lnk",onclick:()=>go(2)},"Change country")),
+  ...(S.alert?[el("div",{class:"alert"},S.alert)]:[]));
+ const hp=el("input",{id:"f-hp",tabindex:"-1",autocomplete:"off","aria-hidden":"true",style:"position:absolute;left:-9999px;width:1px;height:1px;opacity:0"});
+ card.append(el("div",{class:"fields"},
+  fld("code","Invitation code",inp("f-code","code",{maxlength:"40",placeholder:"MUN-XXXX-XXXX",autocomplete:"off",autocapitalize:"characters",spellcheck:"false"})),
+  fld("name","Delegate's full name",inp("f-name","name",{autocomplete:"name",maxlength:"80",placeholder:"Surname Name"})),
+  fld("school","School",inp("f-school","school",{maxlength:"100",placeholder:"Full name of your school",autocomplete:"organization"})),
+  el("div",{class:"two"},fld("grade","Class",gr),fld("lang","Planned language of the delegate",lg)),
+  fld("sup","Supervisor's full name",inp("f-sup","sup",{maxlength:"80",placeholder:"Accompanying teacher / supervisor"})),
+  el("div",{class:"two"},fld("email","Delegate's e-mail",inp("f-email","email",{type:"email",maxlength:"80",placeholder:"name@example.com",autocomplete:"email"})),fld("phone","Phone number",inp("f-phone","phone",{type:"tel",maxlength:"24",placeholder:"+7 701 123 45 67",autocomplete:"tel"}))),hp));
+ const btn=el("button",{type:"button",class:"go"},"Submit registration"),msg=el("div",{class:"msg"});
+ card.append(btn,msg);view.append(card);
+ const map={"f-code":"code","f-name":"name","f-school":"school","f-grade":"grade","f-lang":"lang","f-sup":"sup","f-email":"email","f-phone":"phone"};
+ function upd(){
+  const p=problems();btn.disabled=S.busy||Object.keys(p).length>0;
+  Object.keys(map).forEach(id=>{const key=map[id],h=document.getElementById("h-"+key),e=document.getElementById(id);if(!h)return;
+   const show=S.touched[key]&&p[key];h.className="hint"+(show?" err":"");h.textContent=show?p[key]:(defHint[key]||"");e.classList.toggle("err",!!show)});
+ }
+ Object.keys(map).forEach(id=>{const e=document.getElementById(id),key=map[id];
+  ["input","change","keyup"].forEach(ev=>e.addEventListener(ev,()=>{f[key]=e.value;if(id==="f-lang")S.langTouched=true;upd()}));
+  e.addEventListener("blur",()=>{S.touched[key]=true;upd()})});
+ upd();
+ btn.addEventListener("click",async()=>{
+  if(S.busy)return;
+  if(Object.keys(problems()).length){Object.keys(map).forEach(i=>S.touched[map[i]]=true);upd();return}
+  if(!SCRIPT_URL){msg.className="msg bad";msg.textContent="The form is not connected to the registration table yet (SCRIPT_URL is empty).";return}
+  const rec={type:"foreign",code:f.code.replace(/\s+/g,"").toUpperCase(),committee:c.name,country:S.country,name:norm(f.name),school:norm(f.school),grade:f.grade,language:f.lang,supervisor:norm(f.sup),email:f.email.trim(),phone:f.phone.trim(),hp:document.getElementById("f-hp").value,ms:Date.now()-S.t0};
+  S.busy=true;upd();msg.className="msg";msg.textContent="Sending…";
+  try{
+   const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});
+   const j=await r.json();
+   S.busy=false;
+   if(j.ok){S.done=rec;go(4);return}
+   if(j.taken){taken=j.taken;fcnt=j.foreign||fcnt;try{localStorage.setItem("munf_taken",JSON.stringify(taken));localStorage.setItem("munf_fcnt",JSON.stringify(fcnt))}catch(e){}
+    if(!free(c).includes(S.country)||seats(c)<=0){S.alert=seats(c)<=0?"Sorry, there are no places left in this committee. Please choose another committee — your details are saved.":"Sorry, "+S.country+" has just been taken. Please choose another country — your details are saved.";S.country=null;go(seats(c)<=0?1:2);return}}
+   msg.className="msg bad";msg.textContent=j.error||"Something went wrong.";upd();
+  }catch(e){S.busy=false;msg.className="msg bad";msg.textContent="No connection to the server. Please try again.";upd()}
+ });
+}
+
+function stepDone(){
+ const r=S.done,c=S.c;
+ view.append(el("div",{class:"card done"},el("div",{class:"tick"},"✓"),el("h2",{class:"h2"},"Registration complete"),
+  el("p",{class:"sub"},"Thank you! Your delegate has been registered."),
+  el("div",{class:"sum"},el("div",{},el("b",{},r.country)+" · "+c.name),el("div",{},c.full),el("div",{},r.name+" · Grade "+r.grade+" · "+r.language),el("div",{},r.school),el("div",{},"Supervisor: "+r.supervisor)),
+  el("p",{class:"sub"},"To change any details, please contact the conference coordinator.")));
+}
+
+render();
+loadTaken().then(ok=>{if(!ok)return;if(S.step===1||(S.step===2&&!S.q))render()});
+</script></body></html>
